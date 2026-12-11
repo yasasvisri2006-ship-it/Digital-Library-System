@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -35,6 +35,9 @@ describe('authentication screens', () => {
     render(<MemoryRouter><LoginPage /></MemoryRouter>);
 
     expect(screen.getByText('Account access is provided by your administrator. Contact the library administrator if you need an account.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Change library' })).toHaveAttribute('href', '/');
+    expect(screen.getByText('Secure access to your academic space')).toBeInTheDocument();
+    expect(screen.queryByText(/MOHAN BABU UNIVERSITY.*DIGITAL LIBRARY/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /create account|register/i })).not.toBeInTheDocument();
   });
 
@@ -133,10 +136,74 @@ describe('authentication screens', () => {
     expect(screen.queryByText('Admin login page')).not.toBeInTheDocument();
   });
 
-  it('opens the existing dashboard at the site root with a labeled demo profile and no login links', async () => {
-    useAuth.mockReturnValue({ user: null, logout: vi.fn(), loading: false, sessionError: '' });
+  it('opens the domain chooser at the site root and links into each learning area', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { name: /Welcome to the Digital Library Portal/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Explore Data Science' })).toHaveAttribute('href', '/dashboard');
+    expect(screen.getByRole('link', { name: 'Explore Cloud Computing' })).toHaveAttribute('href', '/cloud-aws');
+    expect(screen.queryByText('MOHAN BABU UNIVERSITY')).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Student portal navigation' })).not.toBeInTheDocument();
+  });
+
+  it('opens the Cloud Computing library page from its landing route', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/cloud-aws']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { name: /Cloud Computing Library/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'My Learning Hub' })).toHaveAttribute('href', '/cloud-aws/learning');
+    const cloudNavigation = screen.getByRole('navigation', { name: 'Cloud Computing navigation' });
+    expect(within(cloudNavigation).getByRole('link', { name: 'Modules' })).toHaveAttribute('href', '/cloud-aws/modules');
+    expect(within(screen.getByRole('region', { name: 'Quick Access' })).getByRole('link', { name: 'Modules' }))
+      .toHaveAttribute('href', '/cloud-aws/modules');
+    expect(container.querySelector('.topbar-home-link')).toHaveAttribute('href', '/');
+    expect(cloudNavigation).toHaveTextContent('Cloud Learning Hub');
+    expect(screen.getByRole('article', { name: 'Cloud Computing student identity card' })).toHaveTextContent('Peta Yasasvisri');
+    expect(screen.getByRole('heading', { name: 'Connect with me' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'LinkedIn (opens in a new tab)' })).toHaveAttribute(
+      'href',
+      'https://linkedin.com/in/peta-yasasvisri-reddy-28763b379/',
+    );
+    expect(screen.getByRole('link', { name: 'GitHub (opens in a new tab)' })).toHaveAttribute(
+      'href',
+      'https://github.com/yasasvisri2006-ship-it',
+    );
+    expect(screen.getByRole('link', { name: 'Resume (opens resume section)' })).toHaveAttribute('href', '/my-resume');
+    expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/yasasvisri2006-ship-it/Digital-Library-System',
+    );
+    expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('target', '_blank');
+    expect(container.querySelector('.cloud-library-art')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Data Science Digital Library home' })).not.toBeInTheDocument();
+  });
+
+  it('shows Cloud Computing modules and Cloud-only sidebar navigation', async () => {
+    render(
+      <MemoryRouter initialEntries={['/cloud-aws/modules']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Cloud Computing Modules' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Virtual machines/ })).toHaveAttribute('href', 'https://docs.aws.amazon.com/ec2/');
+    const cloudNavigation = screen.getByRole('navigation', { name: 'Cloud Computing navigation' });
+    expect(cloudNavigation).toHaveTextContent('Modules');
+    expect(cloudNavigation).toHaveTextContent('Cloud Learning Hub');
+    expect(cloudNavigation).not.toHaveTextContent('Data Science Tools');
+  });
+
+  it('opens the existing dashboard at /dashboard with a labeled demo profile and no login links', async () => {
+    useAuth.mockReturnValue({ user: null, logout: vi.fn(), loading: false, sessionError: '' });
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
         <AppRoutes />
       </MemoryRouter>,
     );
@@ -183,7 +250,7 @@ describe('authentication screens', () => {
       loading: false,
       sessionError: '',
     });
-    render(
+    const { container } = render(
       <MemoryRouter>
         <Routes>
           <Route element={<DashboardLayout />}>
@@ -194,6 +261,7 @@ describe('authentication screens', () => {
     );
 
     expect(screen.getByRole('navigation', { name: 'Student portal navigation', hidden: true })).not.toHaveTextContent('Digital Library');
+    expect(container.querySelector('.topbar-home-link')).toHaveAttribute('href', '/');
     expect(screen.queryByRole('link', { name: 'Library Admin' })).not.toBeInTheDocument();
     expect(screen.getByText('Dashboard content')).toBeInTheDocument();
   });

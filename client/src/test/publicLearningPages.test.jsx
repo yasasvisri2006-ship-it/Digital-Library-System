@@ -130,7 +130,7 @@ describe('public read-only learning pages', () => {
     expect(await screen.findByRole('heading', { name: 'Practical tool examples' })).toBeInTheDocument();
     cleanup();
 
-    await renderRoute('/cloud-aws', <CloudLearningPage />);
+    await renderRoute('/cloud-aws/learning', <CloudLearningPage />);
     expect(await screen.findByRole('heading', { name: 'AWS learning notes and safe practice' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'AWS course progress' })).not.toBeInTheDocument();
     cleanup();

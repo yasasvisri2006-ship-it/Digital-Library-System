@@ -1,0 +1,76 @@
+.cloud-modules-page .ds-modules-intro h1 {
+  color: #202938;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 500;
+}
+
+.cloud-modules-page .ds-module-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cloud-modules-page .cloud-module-card {
+  min-height: 194px;
+  border-color: #e5e7eb;
+  background: linear-gradient(145deg, #fff, #fff8f9);
+  text-decoration: none;
+}
+
+.cloud-modules-page .cloud-module-card .ds-module-icon {
+  color: #b5122b;
+  background: #fdf1f3;
+}
+
+.cloud-modules-page .cloud-module-card > strong {
+  color: #202938;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}
+
+.cloud-modules-page .cloud-module-card .ds-module-subtitle {
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.cloud-modules-page .cloud-module-card .ds-module-open {
+  color: #b5122b;
+}
+
+.cloud-modules-page .cloud-module-card:hover,
+.cloud-modules-page .cloud-module-card:focus-visible {
+  border-color: #e5aab3;
+}
+
+.cloud-modules-page .cloud-module-card:focus-visible {
+  outline: 3px solid rgba(181, 18, 43, .2);
+  outline-offset: 3px;
+}
+
+.cloud-modules-page .ds-module-note {
+  color: #64748b;
+}
+
+.cloud-modules-page .ds-module-note svg {
+  flex: none;
+  color: #b5122b;
+}
+
+@media (max-width: 1000px) {
+  .cloud-modules-page .ds-module-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .cloud-modules-page .ds-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .cloud-modules-page .cloud-module-card {
+    min-height: 174px;
+    padding: 11px;
+  }
+}
