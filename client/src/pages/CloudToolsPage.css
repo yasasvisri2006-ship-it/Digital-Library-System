@@ -1,0 +1,25 @@
+.cloud-tools-page .cloud-tool-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cloud-tools-page .cloud-tool-card {
+  min-height: 205px;
+}
+
+.cloud-tools-page .cloud-tool-card .ds-module-number {
+  min-height: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .cloud-tools-page .cloud-tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .cloud-tools-page .cloud-tool-card {
+    min-height: 180px;
+    padding: 11px;
+  }
+}

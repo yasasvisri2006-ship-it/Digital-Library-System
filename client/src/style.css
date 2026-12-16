@@ -2914,13 +2914,46 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #b51
     .cloud-library-topbar .mobile-menu-toggle { color: #b5122b; }
     .cloud-library-topbar .mobile-menu-toggle { border-color: #f1d3d9; }
 }
-@media (min-width: 701px) {
-  .portal-shell.cloud-library-shell .portal-main { margin-left: 190px; }
-  .portal-shell.cloud-library-shell .portal-sidebar.is-desktop-open {
-    transform: translateX(0);
-    visibility: visible;
-    transition: none;
+@media (max-width: 700px) {
+  .portal-shell.cloud-library-shell .portal-main {
+    padding-top: 134px;
   }
-  .portal-shell.cloud-library-shell .sidebar-backdrop,
-  .portal-shell.cloud-library-shell .mobile-menu-toggle { display: none; }
+  .portal-shell.cloud-library-shell .portal-content {
+    min-height: calc(100vh - 134px);
+  }
+  .portal-shell.cloud-library-shell .portal-topbar {
+    height: 134px;
+    min-height: 134px;
+    padding: 0 12px;
+  }
+  .portal-shell.cloud-library-shell .topbar-brand-area {
+    gap: 0;
+  }
+  .portal-shell.cloud-library-shell .mobile-menu-toggle {
+    width: 55px;
+    height: 55px;
+    margin-right: 15px;
+    border-radius: 12px;
+  }
+  .portal-shell.cloud-library-shell .mobile-brand {
+    gap: 0;
+  }
+  .portal-shell.cloud-library-shell .mobile-brand > span {
+    display: none;
+  }
+  .portal-shell.cloud-library-shell .mobile-brand > .cloud-mobile-emblem {
+    display: block;
+    width: 90px;
+    height: 90px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .portal-shell.cloud-library-shell .portal-sidebar {
+    top: 134px;
+    height: calc(100vh - 134px);
+  }
+  .portal-shell.cloud-library-shell .sidebar-backdrop {
+    inset: 134px 0 0;
+  }
 }

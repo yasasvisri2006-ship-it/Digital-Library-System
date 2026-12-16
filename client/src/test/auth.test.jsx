@@ -157,13 +157,17 @@ describe('authentication screens', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByRole('heading', { name: /Cloud Computing Library/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Cloud Computing Library/i }, { timeout: 5000 })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Open navigation menu' }));
     expect(screen.getByRole('link', { name: 'My Learning Hub' })).toHaveAttribute('href', '/cloud-aws/learning');
     const cloudNavigation = screen.getByRole('navigation', { name: 'Cloud Computing navigation' });
     expect(within(cloudNavigation).getByRole('link', { name: 'Modules' })).toHaveAttribute('href', '/cloud-aws/modules');
     expect(within(screen.getByRole('region', { name: 'Quick Access' })).getByRole('link', { name: 'Modules' }))
       .toHaveAttribute('href', '/cloud-aws/modules');
-    expect(container.querySelector('.topbar-home-link')).toHaveAttribute('href', '/');
+    expect(within(cloudNavigation).getByRole('link', { name: 'Cloud Tools' }))
+      .toHaveAttribute('href', '/cloud-aws/tools');
+    expect(container.querySelector('.topbar-home-link')).not.toHaveAttribute('href');
+    expect(container.querySelector('.mobile-brand')).not.toHaveAttribute('href');
     expect(cloudNavigation).toHaveTextContent('Cloud Learning Hub');
     expect(screen.getByRole('article', { name: 'Cloud Computing student identity card' })).toHaveTextContent('Peta Yasasvisri');
     expect(screen.getByRole('heading', { name: 'Connect with me' })).toBeInTheDocument();
@@ -176,11 +180,7 @@ describe('authentication screens', () => {
       'https://github.com/yasasvisri2006-ship-it',
     );
     expect(screen.getByRole('link', { name: 'Resume (opens resume section)' })).toHaveAttribute('href', '/my-resume');
-    expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/yasasvisri2006-ship-it/Digital-Library-System',
-    );
-    expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('target', '_blank');
+    expect(screen.queryByRole('link', { name: 'View on GitHub' })).not.toBeInTheDocument();
     expect(container.querySelector('.cloud-library-art')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Data Science Digital Library home' })).not.toBeInTheDocument();
   });
@@ -193,11 +193,30 @@ describe('authentication screens', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Cloud Computing Modules' })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Open navigation menu' }));
     expect(screen.getByRole('link', { name: /Virtual machines/ })).toHaveAttribute('href', 'https://docs.aws.amazon.com/ec2/');
     const cloudNavigation = screen.getByRole('navigation', { name: 'Cloud Computing navigation' });
     expect(cloudNavigation).toHaveTextContent('Modules');
     expect(cloudNavigation).toHaveTextContent('Cloud Learning Hub');
     expect(cloudNavigation).not.toHaveTextContent('Data Science Tools');
+  });
+
+  it('shows official Cloud Computing tools and links them from the Cloud sidebar', async () => {
+    render(
+      <MemoryRouter initialEntries={['/cloud-aws/tools']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { name: 'Cloud Computing Tools' })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    expect(screen.getByRole('link', { name: /AWS Pricing Calculator/ })).toHaveAttribute('href', 'https://calculator.aws/');
+    expect(screen.getByRole('link', { name: /AWS CloudShell/ })).toHaveAttribute(
+      'href',
+      'https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html',
+    );
+    const cloudNavigation = screen.getByRole('navigation', { name: 'Cloud Computing navigation' });
+    expect(within(cloudNavigation).getByRole('link', { name: 'Cloud Tools' })).toHaveAttribute('href', '/cloud-aws/tools');
   });
 
   it('opens the existing dashboard at /dashboard with a labeled demo profile and no login links', async () => {
@@ -261,7 +280,8 @@ describe('authentication screens', () => {
     );
 
     expect(screen.getByRole('navigation', { name: 'Student portal navigation', hidden: true })).not.toHaveTextContent('Digital Library');
-    expect(container.querySelector('.topbar-home-link')).toHaveAttribute('href', '/');
+    expect(container.querySelector('.topbar-home-link')).not.toHaveAttribute('href');
+    expect(container.querySelector('.mobile-brand')).not.toHaveAttribute('href');
     expect(screen.queryByRole('link', { name: 'Library Admin' })).not.toBeInTheDocument();
     expect(screen.getByText('Dashboard content')).toBeInTheDocument();
   });

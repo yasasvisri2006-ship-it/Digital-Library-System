@@ -23,6 +23,7 @@ const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const ToolDetailPage = lazy(() => import('./pages/ToolDetailPage'));
 const CloudLibraryPage = lazy(() => import('./pages/CloudLibraryPage'));
 const CloudModulesPage = lazy(() => import('./pages/CloudModulesPage'));
+const CloudToolsPage = lazy(() => import('./pages/CloudToolsPage'));
 const CloudLearningPage = lazy(() => import('./pages/CloudLearningPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ResumePage = lazy(() => import('./pages/ResumePage'));
@@ -75,6 +76,7 @@ export function AppRoutes() {
           <Route path="/tools/:toolKey" element={<ToolDetailPage />} />
           <Route path="/cloud-aws" element={<CloudLibraryPage />} />
           <Route path="/cloud-aws/modules" element={<CloudModulesPage />} />
+          <Route path="/cloud-aws/tools" element={<CloudToolsPage />} />
           <Route path="/cloud-aws/learning" element={<CloudLearningPage />} />
           <Route path="/projects" element={<ProtectedRoute allowedRoles={['student']}><ProjectsPage /></ProtectedRoute>} />
           <Route path="/my-resume" element={<PublicResumePage />} />

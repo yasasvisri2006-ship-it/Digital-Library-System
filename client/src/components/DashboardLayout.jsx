@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   Search,
+  Wrench,
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -21,6 +22,7 @@ import { getInitials, getProfilePhotoUrl } from '../services/profilePhoto';
 const cloudNavigationItems = [
   { label: 'Dashboard', to: '/cloud-aws', icon: LayoutDashboard },
   { label: 'Modules', to: '/cloud-aws/modules', icon: Layers3 },
+  { label: 'Cloud Tools', to: '/cloud-aws/tools', icon: Wrench },
   { label: 'Cloud Learning Hub', to: '/cloud-aws/learning', icon: BookOpen },
 ];
 
@@ -62,23 +64,7 @@ function Sidebar({ mobileOpen, onClose }) {
   const location = useLocation();
   const { user } = useAuth();
   const isCloudLibrary = location.pathname.startsWith('/cloud-aws');
-  const [isDesktopCloud, setIsDesktopCloud] = useState(
-    () => isCloudLibrary && window.innerWidth > 700,
-  );
-  useEffect(() => {
-    if (!isCloudLibrary || typeof window.matchMedia !== 'function') return undefined;
-    const desktopQuery = window.matchMedia('(min-width: 701px)');
-    const updateDesktopState = () => setIsDesktopCloud(desktopQuery.matches);
-    updateDesktopState();
-    if (desktopQuery.addEventListener) {
-      desktopQuery.addEventListener('change', updateDesktopState);
-      return () => desktopQuery.removeEventListener('change', updateDesktopState);
-    }
-    desktopQuery.addListener(updateDesktopState);
-    return () => desktopQuery.removeListener(updateDesktopState);
-  }, [isCloudLibrary]);
-  const isDesktopSidebarOpen = isCloudLibrary && isDesktopCloud;
-  const isSidebarVisible = mobileOpen || isDesktopSidebarOpen;
+  const isSidebarVisible = mobileOpen;
   const visibleNavigationItems = isCloudLibrary
     ? cloudNavigationItems
     : navigationItems.filter((item) => user?.role === 'admin'
@@ -104,7 +90,7 @@ function Sidebar({ mobileOpen, onClose }) {
       </AnimatePresence>
       <aside
         id="student-portal-sidebar"
-        className={`portal-sidebar${mobileOpen ? ' is-open' : ''}${isDesktopSidebarOpen ? ' is-desktop-open' : ''}`}
+        className={`portal-sidebar${mobileOpen ? ' is-open' : ''}`}
         aria-hidden={!isSidebarVisible}
         inert={!isSidebarVisible}
       >
@@ -195,13 +181,26 @@ function Topbar({ menuOpen, onMenuToggle }) {
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
-        <Link to="/" className="topbar-home-link" aria-label={`${isCloudLibrary ? 'Cloud Computing' : 'Data Science'} Digital Library home`}>
-          <BrandMark isCloudLibrary={isCloudLibrary} />
-        </Link>
-        <Link to="/" className="mobile-brand" aria-label={`${isCloudLibrary ? 'Cloud Computing' : 'Data Science'} Digital Library home`}>
-          {isCloudLibrary ? <Cloud size={18} strokeWidth={1.8} /> : <BookOpen size={18} strokeWidth={1.8} />}
-          <span><b>{isCloudLibrary ? 'CLOUD COMPUTING LIBRARY' : 'DATA SCIENCE DIGITAL LIBRARY'}</b></span>
-        </Link>
+        {isCloudLibrary ? (
+          <span className="topbar-home-link" role="img" aria-label="Cloud Computing Digital Library brand">
+            <BrandMark isCloudLibrary />
+          </span>
+        ) : (
+          <span className="topbar-home-link" role="img" aria-label="Data Science Digital Library branding">
+            <BrandMark isCloudLibrary={false} />
+          </span>
+        )}
+        {isCloudLibrary ? (
+          <span className="mobile-brand" role="img" aria-label="Cloud Computing Digital Library emblem">
+            <img className="cloud-mobile-emblem" src="/images/data-science-library-seal.svg" alt="" />
+            <span><b>CLOUD COMPUTING LIBRARY</b></span>
+          </span>
+        ) : (
+          <span className="mobile-brand" role="img" aria-label="Data Science Digital Library branding">
+            <BookOpen size={18} strokeWidth={1.8} />
+            <span><b>DATA SCIENCE DIGITAL LIBRARY</b></span>
+          </span>
+        )}
       </div>
 
       <div className="topbar-actions">

@@ -22,8 +22,6 @@ import { useAuth } from '../context/AuthContext';
 import { getProfilePhotoUrl } from '../services/profilePhoto';
 import './CloudLibraryPage.css';
 
-const cloudLibraryRepositoryUrl = 'https://github.com/yasasvisri2006-ship-it/Digital-Library-System';
-
 function GithubMark({ className }) {
   return (
     <svg className={className} aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -65,14 +63,6 @@ function CloudWelcomeBanner() {
           <Link to="/cloud-aws/learning" className="library-hero-action">
             Explore Cloud Learning <ArrowRight size={16} />
           </Link>
-          <a
-            href={cloudLibraryRepositoryUrl}
-            className="cloud-library-github"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <GithubMark /> View on GitHub <ArrowUpRight size={14} />
-          </a>
         </div>
       </div>
     </motion.section>

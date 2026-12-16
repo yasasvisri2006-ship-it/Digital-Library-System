@@ -45,28 +45,6 @@
   margin-top: 18px;
 }
 
-.cloud-library-github {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, .64);
-  border-radius: 9px;
-  color: #fff;
-  background: rgba(112, 21, 47, .42);
-  font-size: 12px;
-  font-weight: 650;
-  transition: background .18s ease, border-color .18s ease, transform .18s ease;
-}
-
-.cloud-library-github:hover {
-  transform: translateY(-1px);
-  border-color: #fff;
-  background: rgba(112, 21, 47, .78);
-}
-
 .cloud-library-dashboard .cloud-quick-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }

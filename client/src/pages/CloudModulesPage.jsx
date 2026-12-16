@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, BookOpen, Cloud, Code2, Database, Network, ShieldCheck } from 'lucide-react';
-import './CloudModulesPage.css';
+import './CloudCatalogPage.css';
 
 const cloudModules = [
   {
@@ -55,7 +55,7 @@ const cloudModules = [
 
 export default function CloudModulesPage() {
   return (
-    <section className="ds-modules-page cloud-modules-page">
+    <section className="ds-modules-page cloud-catalog-page cloud-modules-page">
       <header className="ds-modules-intro">
         <span className="ds-eyebrow">CLOUD COMPUTING LEARNING PATH</span>
         <h1>Cloud Computing Modules</h1>
