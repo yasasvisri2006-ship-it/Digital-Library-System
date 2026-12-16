@@ -4,7 +4,12 @@ import { Link } from 'react-router-dom';
 import api from '../services/api';
 import EducationalCatalogFeed from '../components/EducationalCatalogFeed';
 import { useAuth } from '../context/AuthContext';
-import { cloudResources } from '../data/cloudResources';
+
+const awsResources = [
+  { title: 'AWS Skill Builder', description: 'Official digital training and learning plans.', url: 'https://skillbuilder.aws/' },
+  { title: 'What is AWS?', description: 'Official introduction to AWS cloud concepts.', url: 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html' },
+  { title: 'AWS Well-Architected Framework', description: 'Guidance for evaluating cloud workloads.', url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html' },
+];
 
 function responseMessage(error) {
   return error.response?.data?.message || 'The request could not be completed. Please try again.';
@@ -144,7 +149,7 @@ export default function CloudLearningPage() {
 
   return (
     <section className="learning-page cloud-learning-page">
-      <Link to="/cloud-aws" className="back-link"><ArrowLeft size={15} /> Back to Cloud Library</Link>
+      <Link to="/dashboard" className="back-link"><ArrowLeft size={15} /> Back to dashboard</Link>
       <header className="learning-page-heading">
         <span className="learning-title-icon"><Cloud size={21} /></span>
         <div><span className="section-eyebrow">CLOUD COMPUTING LEARNING SPACE</span><h1>Cloud & AWS</h1><p>Organize learning links, your AWS study progress, lab notes, and certificate records.</p></div>
@@ -165,7 +170,7 @@ export default function CloudLearningPage() {
           </section>
           <section className="learning-panel">
             <div className="learning-panel-heading"><div><span className="section-eyebrow">OFFICIAL LEARNING LINKS</span><h2>Explore AWS</h2></div><BookOpen size={18} /></div>
-            <div className="aws-resource-list">{cloudResources.map((resource) => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}><span><strong>{resource.title}</strong><small>{resource.description}</small></span><ArrowUpRight size={16} /></a>)}</div>
+            <div className="aws-resource-list">{awsResources.map((resource) => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}><span><strong>{resource.title}</strong><small>{resource.description}</small></span><ArrowUpRight size={16} /></a>)}</div>
           </section>
         </div>
 

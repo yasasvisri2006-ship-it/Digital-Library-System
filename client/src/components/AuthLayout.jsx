@@ -14,17 +14,17 @@ export default function AuthLayout({ children, variant }) {
           <em>Learners Today<br />Leaders Tomorrow</em>
         </div>
         <div className="mbu-auth-story-copy">
-          <span className="mbu-auth-kicker">WELCOME TO YOUR</span>
-          <h2>ACADEMIC<br /><strong>LIBRARY SPACE</strong></h2>
-          <p>Discover trusted resources. Learn with purpose. Grow with confidence.</p>
+          <span className="mbu-auth-kicker">WELCOME TO</span>
+          <h2>DATA SCIENCE<br /><strong>DIGITAL LIBRARY</strong></h2>
+          <p>Your Academic Space, All in One Place</p>
         </div>
         <span className="mbu-auth-slogan">Learn<br />Practice<br />Grow</span>
         <div className="mbu-auth-story-footer">
           <span><BookOpen size={15} /> Study Materials</span>
           <i />
-          <span><LineChart size={15} /> Data Science</span>
+          <span><LineChart size={15} /> Data Science Resources</span>
           <i />
-          <span><Cloud size={15} /> Cloud Computing</span>
+          <span><Cloud size={15} /> Learn&nbsp; | &nbsp;Practice&nbsp; | &nbsp;Grow</span>
         </div>
         <Sparkles className="mbu-auth-sparkle" size={22} aria-hidden="true" />
       </section>
@@ -33,6 +33,7 @@ export default function AuthLayout({ children, variant }) {
         <div className="mbu-auth-card">
           {children}
         </div>
+        <p className="mbu-auth-university">MOHAN BABU UNIVERSITY <span>·</span> DIGITAL LIBRARY</p>
       </section>
     </main>
   );

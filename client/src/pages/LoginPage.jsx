@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import AuthLayout from '../components/AuthLayout';
 import LoadingPage from '../components/LoadingPage';
@@ -56,17 +56,10 @@ export default function LoginPage({ role = 'student' }) {
 
   return (
     <AuthLayout variant="login">
-      <Link to="/" className="mbu-auth-back-link">
-        <ArrowLeft size={15} /> Change library
-      </Link>
       <div className="mbu-auth-heading">
         <span className="mbu-auth-icon"><UserRound size={27} strokeWidth={1.65} /></span>
         <h1>{isAdmin ? 'Administrator Login' : 'Student Login'}</h1>
-        <p>{isAdmin ? 'Securely manage student access and library services.' : 'Sign in to continue to your learning space.'}</p>
-      </div>
-      <div className="mbu-auth-security-note">
-        <ShieldCheck size={15} aria-hidden="true" />
-        <span>Secure access to your academic space</span>
+        <p>{isAdmin ? 'Manage student access and library services securely.' : <>Access your resources, explore knowledge,<br className="auth-desktop-break" /> and build your future.</>}</p>
       </div>
 
       <form className="mbu-auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>

@@ -6,7 +6,6 @@ import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
-const PortalLandingPage = lazy(() => import('./pages/PortalLandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const AdminSetupPage = lazy(() => import('./pages/AdminSetupPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
@@ -21,8 +20,6 @@ const QuickAccessPage = lazy(() => import('./pages/QuickAccessPage'));
 const CodingPracticePage = lazy(() => import('./pages/CodingPracticePage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const ToolDetailPage = lazy(() => import('./pages/ToolDetailPage'));
-const CloudLibraryPage = lazy(() => import('./pages/CloudLibraryPage'));
-const CloudModulesPage = lazy(() => import('./pages/CloudModulesPage'));
 const CloudLearningPage = lazy(() => import('./pages/CloudLearningPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ResumePage = lazy(() => import('./pages/ResumePage'));
@@ -62,8 +59,8 @@ export function AppRoutes() {
         <Route path="/register" element={<Navigate to="/dashboard" replace />} />
         <Route path="/portfolio/:slug" element={<PublicPortfolioPage />} />
         <Route path="/modules/data-science/:moduleId/read/:materialId" element={<DataScienceReaderPage />} />
-        <Route path="/" element={<PortalLandingPage />} />
         <Route element={<DashboardLayout />}>
+          <Route path="/" element={<DashboardPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/admin/dashboard" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboardPage /></ProtectedRoute>} />
           <Route path="/admin/users/create" element={<ProtectedRoute allowedRoles={['admin']}><AdminUsersPage /></ProtectedRoute>} />
@@ -73,9 +70,7 @@ export function AppRoutes() {
           <Route path="/coding-practice" element={<CodingPracticePage />} />
           <Route path="/tools" element={<ToolsPage />} />
           <Route path="/tools/:toolKey" element={<ToolDetailPage />} />
-          <Route path="/cloud-aws" element={<CloudLibraryPage />} />
-          <Route path="/cloud-aws/modules" element={<CloudModulesPage />} />
-          <Route path="/cloud-aws/learning" element={<CloudLearningPage />} />
+          <Route path="/cloud-aws" element={<CloudLearningPage />} />
           <Route path="/projects" element={<ProtectedRoute allowedRoles={['student']}><ProjectsPage /></ProtectedRoute>} />
           <Route path="/my-resume" element={<PublicResumePage />} />
           <Route path="/my-resume/edit" element={<ProtectedRoute allowedRoles={['student']}><ResumePage /></ProtectedRoute>} />

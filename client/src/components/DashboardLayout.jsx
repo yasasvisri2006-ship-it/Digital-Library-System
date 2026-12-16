@@ -3,9 +3,6 @@ import {
   Bell,
   BookOpen,
   ChevronDown,
-  Cloud,
-  Layers3,
-  LayoutDashboard,
   LogOut,
   Menu,
   Search,
@@ -18,25 +15,17 @@ import { publicDashboardProfile } from '../data/publicDashboardProfile';
 import { useAuth } from '../context/AuthContext';
 import { getInitials, getProfilePhotoUrl } from '../services/profilePhoto';
 
-const cloudNavigationItems = [
-  { label: 'Dashboard', to: '/cloud-aws', icon: LayoutDashboard },
-  { label: 'Modules', to: '/cloud-aws/modules', icon: Layers3 },
-  { label: 'Cloud Learning Hub', to: '/cloud-aws/learning', icon: BookOpen },
-];
-
-function BrandMark({ isCloudLibrary }) {
+function BrandMark() {
   return (
     <div className="header-branding">
-      <div className="university-lockup" aria-label={isCloudLibrary ? 'Cloud Computing Library branding' : 'Data Science Digital Library branding'}>
-        {isCloudLibrary
-          ? <span className="cloud-brand-mark"><Cloud size={26} strokeWidth={1.7} /></span>
-          : <img className="university-logo-image" src="/images/data-science-library-seal.svg" alt="Data Science Library emblem" />}
+      <div className="university-lockup" aria-label="Data Science Digital Library branding">
+        <img className="university-logo-image" src="/images/data-science-library-seal.svg" alt="Data Science Library emblem" />
         <span className="university-copy"><strong>MOHAN BABU</strong><small>UNIVERSITY</small></span>
       </div>
       <span className="branding-divider" />
       <div className="library-lockup">
-        {isCloudLibrary ? <Cloud size={36} strokeWidth={1.7} /> : <BookOpen size={36} strokeWidth={1.7} />}
-        <span><strong>{isCloudLibrary ? 'CLOUD COMPUTING DIGITAL LIBRARY' : 'DATA SCIENCE DIGITAL LIBRARY'}</strong></span>
+        <BookOpen size={36} strokeWidth={1.7} />
+        <span><strong>DATA SCIENCE DIGITAL LIBRARY</strong></span>
       </div>
     </div>
   );
@@ -61,31 +50,6 @@ function StudentAvatar({ user, className = 'profile-avatar' }) {
 function Sidebar({ mobileOpen, onClose }) {
   const location = useLocation();
   const { user } = useAuth();
-  const isCloudLibrary = location.pathname.startsWith('/cloud-aws');
-  const [isDesktopCloud, setIsDesktopCloud] = useState(
-    () => isCloudLibrary && window.innerWidth > 700,
-  );
-  useEffect(() => {
-    if (!isCloudLibrary || typeof window.matchMedia !== 'function') return undefined;
-    const desktopQuery = window.matchMedia('(min-width: 701px)');
-    const updateDesktopState = () => setIsDesktopCloud(desktopQuery.matches);
-    updateDesktopState();
-    if (desktopQuery.addEventListener) {
-      desktopQuery.addEventListener('change', updateDesktopState);
-      return () => desktopQuery.removeEventListener('change', updateDesktopState);
-    }
-    desktopQuery.addListener(updateDesktopState);
-    return () => desktopQuery.removeListener(updateDesktopState);
-  }, [isCloudLibrary]);
-  const isDesktopSidebarOpen = isCloudLibrary && isDesktopCloud;
-  const isSidebarVisible = mobileOpen || isDesktopSidebarOpen;
-  const visibleNavigationItems = isCloudLibrary
-    ? cloudNavigationItems
-    : navigationItems.filter((item) => user?.role === 'admin'
-      ? item.roles?.includes('admin')
-      : !item.roles || item.roles.includes('student'));
-  const isNavigationActive = (to) => location.pathname === to
-    || (to !== '/digital-library' && to !== '/cloud-aws' && location.pathname.startsWith(`${to}/`));
 
   return (
     <>
@@ -104,25 +68,27 @@ function Sidebar({ mobileOpen, onClose }) {
       </AnimatePresence>
       <aside
         id="student-portal-sidebar"
-        className={`portal-sidebar${mobileOpen ? ' is-open' : ''}${isDesktopSidebarOpen ? ' is-desktop-open' : ''}`}
-        aria-hidden={!isSidebarVisible}
-        inert={!isSidebarVisible}
+        className={`portal-sidebar${mobileOpen ? ' is-open' : ''}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="sidebar-brand">
-          <span className="sidebar-mobile-title">{isCloudLibrary ? 'CLOUD COMPUTING' : 'YOUR PORTAL'}</span>
+          <span className="sidebar-mobile-title">YOUR PORTAL</span>
           <button className="mobile-close icon-button" type="button" onClick={onClose} aria-label="Close sidebar">
             <X size={19} />
           </button>
         </div>
 
-        <nav className="sidebar-navigation" aria-label={isCloudLibrary ? 'Cloud Computing navigation' : 'Student portal navigation'}>
-          {visibleNavigationItems.map(({ label, to, icon: Icon }) => (
+        <nav className="sidebar-navigation" aria-label="Student portal navigation">
+          {navigationItems.filter((item) => user?.role === 'admin'
+            ? item.roles?.includes('admin')
+            : !item.roles || item.roles.includes('student')).map(({ label, to, icon: Icon }) => (
             <Link
               key={to}
               to={to}
-              className={`navigation-link${isNavigationActive(to) ? ' active' : ''}`}
+              className={`navigation-link${location.pathname === to || (to !== '/digital-library' && location.pathname.startsWith(`${to}/`)) ? ' active' : ''}`}
               onClick={onClose}
-              aria-current={isNavigationActive(to) ? 'page' : undefined}
+              aria-current={location.pathname === to || (to !== '/digital-library' && location.pathname.startsWith(`${to}/`)) ? 'page' : undefined}
             >
               <Icon size={18} strokeWidth={1.8} />
               <span>{label}</span>
@@ -142,7 +108,7 @@ function Sidebar({ mobileOpen, onClose }) {
             <span className="sidebar-campus-building campus-building-two" />
             <span className="sidebar-campus-building campus-building-three" />
           </div>
-          <small className="sidebar-version">{isCloudLibrary ? 'CLOUD COMPUTING LIBRARY' : 'MBU · STUDENT PORTAL'}</small>
+          <small className="sidebar-version">MBU · STUDENT PORTAL</small>
         </div>
       </aside>
     </>
@@ -158,7 +124,6 @@ function Topbar({ menuOpen, onMenuToggle }) {
   const navigate = useNavigate();
   const location = useLocation();
   const isDashboard = location.pathname === '/' || location.pathname === '/dashboard';
-  const isCloudLibrary = location.pathname.startsWith('/cloud-aws');
 
   function submitSearch(event) {
     event.preventDefault();
@@ -183,7 +148,7 @@ function Topbar({ menuOpen, onMenuToggle }) {
   }
 
   return (
-    <header className={`portal-topbar${isDashboard ? ' homepage-topbar' : ''}${isCloudLibrary ? ' cloud-library-topbar' : ''}`}>
+    <header className={`portal-topbar${isDashboard ? ' homepage-topbar' : ''}`}>
       <div className="topbar-brand-area">
         <button
           className="mobile-menu-toggle icon-button"
@@ -195,12 +160,10 @@ function Topbar({ menuOpen, onMenuToggle }) {
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
-        <Link to="/" className="topbar-home-link" aria-label={`${isCloudLibrary ? 'Cloud Computing' : 'Data Science'} Digital Library home`}>
-          <BrandMark isCloudLibrary={isCloudLibrary} />
-        </Link>
-        <Link to="/" className="mobile-brand" aria-label={`${isCloudLibrary ? 'Cloud Computing' : 'Data Science'} Digital Library home`}>
-          {isCloudLibrary ? <Cloud size={18} strokeWidth={1.8} /> : <BookOpen size={18} strokeWidth={1.8} />}
-          <span><b>{isCloudLibrary ? 'CLOUD COMPUTING LIBRARY' : 'DATA SCIENCE DIGITAL LIBRARY'}</b></span>
+        <BrandMark />
+        <Link to="/dashboard" className="mobile-brand" aria-label="Data Science Digital Library home">
+          <BookOpen size={18} strokeWidth={1.8} />
+          <span><b>DATA SCIENCE DIGITAL LIBRARY</b></span>
         </Link>
       </div>
 
@@ -258,23 +221,13 @@ function Topbar({ menuOpen, onMenuToggle }) {
                     <StudentAvatar user={displayedUser} />
                     <span><strong>{user.name}</strong><small>{user.studentProfile?.department || user.role}</small></span>
                   </div>
-                  {isCloudLibrary ? (
-                    <>
-                      <Link to="/cloud-aws" onClick={() => setOpenPanel('')}>Cloud Library</Link>
-                      <Link to="/cloud-aws/learning" onClick={() => setOpenPanel('')}>Cloud Learning Hub</Link>
-                      <Link to="/my-profile" onClick={() => setOpenPanel('')}>My profile</Link>
-                    </>
-                  ) : (
-                    <>
-                      <Link to="/modules" onClick={() => setOpenPanel('')}>Modules</Link>
-                      <Link to="/my-subjects" onClick={() => setOpenPanel('')}>My subjects</Link>
-                      <Link to="/my-profile" onClick={() => setOpenPanel('')}>My profile</Link>
-                      <Link to="/settings" onClick={() => setOpenPanel('')}>Settings</Link>
-                      <Link to="/digital-library" onClick={() => setOpenPanel('')}>Digital library</Link>
-                      <Link to="/my-resume" onClick={() => setOpenPanel('')}>My resume</Link>
-                      <Link to="/certificates" onClick={() => setOpenPanel('')}>My certificates</Link>
-                    </>
-                  )}
+                  <Link to="/modules" onClick={() => setOpenPanel('')}>Modules</Link>
+                  <Link to="/my-subjects" onClick={() => setOpenPanel('')}>My subjects</Link>
+                  <Link to="/my-profile" onClick={() => setOpenPanel('')}>My profile</Link>
+                  <Link to="/settings" onClick={() => setOpenPanel('')}>Settings</Link>
+                  <Link to="/digital-library" onClick={() => setOpenPanel('')}>Digital library</Link>
+                  <Link to="/my-resume" onClick={() => setOpenPanel('')}>My resume</Link>
+                  <Link to="/certificates" onClick={() => setOpenPanel('')}>My certificates</Link>
                   {logoutError && <div className="logout-error-message" role="alert">{logoutError}</div>}
                   <button className="profile-logout-action" type="button" onClick={handleLogout}>
                     <LogOut size={15} /> Sign out
@@ -298,7 +251,6 @@ function Topbar({ menuOpen, onMenuToggle }) {
 export default function DashboardLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const isCloudLibrary = location.pathname.startsWith('/cloud-aws');
 
   useEffect(() => {
     setMobileOpen(false);
@@ -314,7 +266,7 @@ export default function DashboardLayout() {
   }, [mobileOpen]);
 
   return (
-    <div className={`portal-shell${isCloudLibrary ? ' cloud-library-shell' : ''}`}>
+    <div className="portal-shell">
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
       <div className="portal-main">
         <Topbar menuOpen={mobileOpen} onMenuToggle={() => setMobileOpen((open) => !open)} />
